@@ -1,0 +1,505 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Clínica Aurora — Estética e odontologia</title>
+<meta name="description" content="Clínica Aurora — estética avançada e odontologia com hora marcada.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;0,6..72,500;1,6..72,300&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* ============================================================
+   CONFIGURAÇÃO VISUAL
+   ============================================================ */
+:root{
+  --petrol:#0C2E33;
+  --sage:#3F6C63;
+  --sage-lt:#7FA79C;
+  --blush:#DFC9C0;
+  --mist:#F4F7F6;
+  --ink:#101B1D;
+
+  --bg:#FCFDFD; --fg:var(--ink); --muted:#5F7375; --surface:var(--mist);
+  --line:#D9E4E2; --accent:var(--sage); --deep:var(--petrol);
+
+  --display:"Newsreader",Georgia,serif;
+  --body:"Figtree",system-ui,sans-serif;
+  --s--1:clamp(.8rem,.77rem + .14vw,.88rem);
+  --s0:clamp(1rem,.96rem + .2vw,1.1rem);
+  --s1:clamp(1.22rem,1.12rem + .45vw,1.48rem);
+  --s2:clamp(1.75rem,1.45rem + 1.35vw,2.7rem);
+  --s3:clamp(2.4rem,1.8rem + 3vw,4.4rem);
+  --s4:clamp(2.9rem,1.9rem + 5vw,6.4rem);
+}
+@media (prefers-color-scheme:dark){
+  :root{--bg:#091416;--fg:#E6EFED;--muted:#8FA3A3;--surface:#0F1E21;
+        --line:#1E3134;--accent:#7FA79C;--deep:#061013;}
+}
+:root[data-theme="dark"]{--bg:#091416;--fg:#E6EFED;--muted:#8FA3A3;--surface:#0F1E21;
+  --line:#1E3134;--accent:#7FA79C;--deep:#061013;}
+:root[data-theme="light"]{--bg:#FCFDFD;--fg:var(--ink);--muted:#5F7375;--surface:var(--mist);
+  --line:#D9E4E2;--accent:var(--sage);--deep:var(--petrol);}
+
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--fg);font:400 var(--s0)/1.68 var(--body);
+  -webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.wrap{width:min(1180px,91vw);margin-inline:auto}
+.eyebrow{font:600 var(--s--1)/1 var(--body);letter-spacing:.19em;text-transform:uppercase;color:var(--accent)}
+.topbar{position:fixed;inset:0 0 auto;z-index:60}
+.strip{background:var(--deep);color:#CBD9D7;text-align:center;padding:9px 16px;font-size:var(--s--1)}
+
+/* ---------- NAV ---------- */
+nav{position:relative;transition:.35s}
+nav.stuck{background:color-mix(in srgb,var(--bg) 90%,transparent);backdrop-filter:blur(14px);
+  box-shadow:0 1px 0 var(--line)}
+.navin{display:flex;align-items:center;justify-content:space-between;gap:22px;padding:16px 0}
+.logo{display:flex;align-items:center;gap:10px;font:500 1.18rem/1 var(--display);letter-spacing:.01em}
+.logo svg{width:26px;height:26px;flex:none}
+.navlinks{display:flex;gap:28px;font-size:var(--s--1);font-weight:500}
+.navlinks a{position:relative;padding:4px 0;color:var(--muted);transition:color .25s}
+.navlinks a:hover{color:var(--fg)}
+.navlinks a::after{content:"";position:absolute;left:50%;bottom:0;width:0;height:1.5px;background:var(--accent);
+  transition:.3s cubic-bezier(.2,.8,.2,1);transform:translateX(-50%)}
+.navlinks a:hover::after{width:100%}
+.tools{display:flex;gap:9px;align-items:center}
+.lang{display:flex;border:1px solid var(--line);border-radius:999px;overflow:hidden}
+.lang button{border:0;background:none;color:var(--muted);font:600 var(--s--1)/1 var(--body);
+  padding:9px 12px;cursor:pointer;transition:.2s}
+.lang button[aria-pressed="true"]{background:var(--accent);color:#fff}
+.cta{background:var(--deep);color:#fff;border:0;border-radius:999px;cursor:pointer;padding:12px 20px;
+  font:600 var(--s--1)/1 var(--body);transition:.28s cubic-bezier(.2,1.5,.4,1)}
+.cta:hover{background:var(--accent);transform:translateY(-2px);box-shadow:0 8px 22px -8px var(--accent)}
+@media(max-width:920px){.navlinks{display:none}}
+
+/* ---------- HERO ---------- */
+header{position:relative;min-height:96svh;display:grid;align-items:center;padding:130px 0 60px;overflow:hidden}
+#aurora{position:absolute;inset:0;width:100%;height:100%;filter:blur(26px);opacity:.72}
+.heroin{position:relative;z-index:3;display:grid;grid-template-columns:1.08fr .92fr;
+  gap:clamp(32px,5vw,74px);align-items:center}
+@media(max-width:960px){.heroin{grid-template-columns:1fr}}
+h1{font:300 var(--s4)/1.02 var(--display);letter-spacing:-.022em;text-wrap:balance}
+h1 em{font-style:italic;color:var(--accent)}
+.hero-sub{margin-top:22px;max-width:46ch;color:var(--muted);font-size:var(--s1);line-height:1.5}
+.hero-btns{display:flex;gap:12px;flex-wrap:wrap;margin-top:32px}
+.ghost{border:1px solid var(--line);border-radius:999px;background:none;color:inherit;cursor:pointer;
+  padding:12px 20px;font:600 var(--s--1)/1 var(--body);transition:.25s}
+.ghost:hover{border-color:var(--accent);color:var(--accent)}
+.trust{display:flex;gap:26px;flex-wrap:wrap;margin-top:40px;padding-top:22px;border-top:1px solid var(--line)}
+.trust div b{display:block;font:400 var(--s2)/1 var(--display);color:var(--accent);font-variant-numeric:tabular-nums}
+.trust div span{font-size:var(--s--1);color:var(--muted)}
+/* cartão de agendamento flutuante */
+.floatcard{background:var(--bg);border:1px solid var(--line);border-radius:20px;padding:26px;
+  box-shadow:0 30px 70px -34px rgba(12,46,51,.42);transform-style:preserve-3d;
+  transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+.floatcard h3{font:400 var(--s1)/1.3 var(--display);margin-bottom:4px}
+.floatcard p.small{color:var(--muted);font-size:var(--s--1);margin-bottom:18px}
+.slots{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:16px}
+.slot{border:1px solid var(--line);border-radius:10px;background:none;color:inherit;cursor:pointer;
+  padding:11px 4px;font:500 var(--s--1)/1 var(--body);font-variant-numeric:tabular-nums;transition:.22s}
+.slot:hover{border-color:var(--accent);color:var(--accent)}
+.slot[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:#fff}
+.slot:disabled{opacity:.32;cursor:not-allowed;text-decoration:line-through}
+.fld{margin-bottom:12px}
+.fld label{display:block;font-size:var(--s--1);color:var(--muted);margin-bottom:6px;font-weight:500}
+.fld input,.fld select{width:100%;border:1px solid var(--line);border-radius:10px;background:var(--surface);
+  color:inherit;padding:12px;font:400 var(--s0)/1 var(--body)}
+.bookbtn{width:100%;background:var(--accent);color:#fff;border:0;border-radius:999px;cursor:pointer;
+  padding:15px;font:600 var(--s0)/1 var(--body);transition:.25s}
+.bookbtn:hover{background:var(--deep)}
+.bookbtn:disabled{opacity:.45;cursor:not-allowed}
+.rise{opacity:0;transform:translateY(24px);animation:up 1s cubic-bezier(.16,1,.3,1) forwards}
+@keyframes up{to{opacity:1;transform:none}}
+
+/* ---------- SERVIÇOS ---------- */
+section{padding:clamp(64px,8vw,124px) 0}
+.sechead{max-width:56ch;margin-bottom:46px}
+h2{font:300 var(--s2)/1.14 var(--display);letter-spacing:-.02em;margin-top:10px;text-wrap:balance}
+h2 em{font-style:italic;color:var(--accent)}
+.svcs{display:grid;grid-template-columns:repeat(auto-fit,minmax(268px,1fr));gap:18px}
+.svc{position:relative;border:1px solid var(--line);border-radius:18px;padding:26px;overflow:hidden;
+  background:var(--bg);opacity:0;transform:translateY(26px);perspective:900px}
+.svc.in{opacity:1;transform:none;transition:.8s cubic-bezier(.16,1,.3,1)}
+.svc canvas{position:absolute;inset:0;width:100%;height:100%;opacity:.5;transition:opacity .5s,transform .7s}
+.svc:hover canvas{opacity:.95;transform:scale(1.12)}
+.svc>*{position:relative;z-index:2}
+.svc h3{font:400 var(--s1)/1.28 var(--display);margin:14px 0 8px}
+.svc p{color:var(--muted);font-size:var(--s--1);line-height:1.6}
+.svc .from{display:block;margin-top:16px;padding-top:14px;border-top:1px solid var(--line);
+  font-size:var(--s--1);color:var(--muted)}
+.svc .from b{color:var(--accent);font:400 var(--s1)/1 var(--display);font-variant-numeric:tabular-nums}
+.ic{width:42px;height:42px;display:grid;place-items:center;border-radius:12px;background:var(--surface);
+  color:var(--accent)}
+.ic svg{width:22px;height:22px}
+
+/* ---------- EQUIPE ---------- */
+.team{background:var(--surface)}
+.tgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:20px}
+.person{text-align:left}
+.face{aspect-ratio:1;border-radius:16px;overflow:hidden;background:var(--bg);margin-bottom:14px;
+  transform-style:preserve-3d;transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+.face canvas{width:100%;height:100%;display:block}
+.person h3{font:400 var(--s1)/1.25 var(--display)}
+.person small{color:var(--muted);display:block;margin-top:3px}
+.person .reg{display:inline-block;margin-top:9px;font-size:.72rem;letter-spacing:.11em;text-transform:uppercase;
+  color:var(--accent);border:1px solid var(--line);border-radius:999px;padding:4px 10px}
+
+/* ---------- FAQ ---------- */
+.faq{max-width:820px}
+details{border-bottom:1px solid var(--line)}
+summary{cursor:pointer;list-style:none;padding:20px 0;display:flex;justify-content:space-between;
+  gap:18px;align-items:center;font:500 var(--s1)/1.4 var(--body)}
+summary::-webkit-details-marker{display:none}
+summary i{flex:none;width:22px;height:22px;position:relative;transition:transform .35s}
+summary i::before,summary i::after{content:"";position:absolute;background:var(--accent);
+  left:50%;top:50%;transform:translate(-50%,-50%)}
+summary i::before{width:14px;height:1.5px}
+summary i::after{width:1.5px;height:14px;transition:transform .35s}
+details[open] summary i::after{transform:translate(-50%,-50%) scaleY(0)}
+details p{color:var(--muted);padding:0 0 22px;max-width:64ch}
+
+footer{background:var(--deep);color:#B7C8C6;padding:56px 0 28px}
+.fg{display:grid;grid-template-columns:1.7fr 1fr 1fr;gap:32px}
+@media(max-width:760px){.fg{grid-template-columns:1fr}}
+footer .logo{color:#fff}
+footer h4{color:#fff;font-size:var(--s--1);letter-spacing:.16em;text-transform:uppercase;margin-bottom:12px}
+footer li{list-style:none;margin-bottom:6px}
+.fbot{margin-top:44px;padding-top:20px;border-top:1px solid #1B3B40;display:flex;justify-content:space-between;
+  gap:18px;flex-wrap:wrap;font-size:var(--s--1)}
+.toast{position:fixed;left:50%;bottom:28px;transform:translate(-50%,400%);background:var(--deep);color:#fff;
+  padding:14px 22px;border-radius:999px;z-index:99;transition:transform .5s cubic-bezier(.2,1.4,.4,1);
+  font-size:var(--s--1);box-shadow:0 18px 40px -18px #000}
+.toast.on{transform:translate(-50%,0)}
+@media(prefers-reduced-motion:reduce){*,*::after{animation-duration:.01ms!important;
+  transition-duration:.01ms!important}.rise,.svc{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+
+<div class="topbar">
+<p class="strip" data-i18n="strip">Projeto demonstrativo · clínica fictícia criada para portfólio</p>
+
+<nav id="nav"><div class="wrap navin">
+  <a href="#" class="logo">
+    <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+      <path d="M12 2C12 8 8 12 2 12c6 0 10 4 10 10 0-6 4-10 10-10-6 0-10-4-10-10Z"
+        fill="currentColor" opacity=".9" style="color:var(--accent)"/></svg>
+    Clínica Aurora</a>
+  <div class="navlinks">
+    <a href="#servicos" data-i18n="navSvc">Tratamentos</a>
+    <a href="#equipe" data-i18n="navTeam">Equipe</a>
+    <a href="#duvidas" data-i18n="navFaq">Dúvidas</a>
+  </div>
+  <div class="tools">
+    <div class="lang"><button id="pt" aria-pressed="true">PT</button><button id="en" aria-pressed="false">EN</button></div>
+    <button class="cta" onclick="document.getElementById('agenda').scrollIntoView({block:'center'})" data-i18n="ctaNav">Agendar</button>
+  </div>
+</div></nav>
+</div>
+
+<header>
+  <canvas id="aurora" aria-hidden="true"></canvas>
+  <div class="wrap heroin">
+    <div>
+      <span class="eyebrow rise" style="animation-delay:.05s" data-i18n="heroTag">Estética avançada · Odontologia</span>
+      <h1 class="rise" style="animation-delay:.14s" data-i18n="h1">Cuidado que respeita <em>o seu tempo</em> e o seu rosto.</h1>
+      <p class="hero-sub rise" style="animation-delay:.26s" data-i18n="heroSub">Avaliação sem custo antes de qualquer procedimento. Se não for indicado para você, dizemos isso — e não cobramos a consulta.</p>
+      <div class="hero-btns rise" style="animation-delay:.34s">
+        <button class="cta" onclick="document.getElementById('agenda').scrollIntoView({block:'center'})" data-i18n="ctaHero">Escolher horário</button>
+        <button class="ghost" onclick="document.getElementById('servicos').scrollIntoView()" data-i18n="ctaSvc">Ver tratamentos</button>
+      </div>
+      <div class="trust rise" style="animation-delay:.44s">
+        <div><b>11</b><span data-i18n="t1">anos de clínica</span></div>
+        <div><b>4.9</b><span data-i18n="t2">no Google</span></div>
+        <div><b>0</b><span data-i18n="t3">custo na avaliação</span></div>
+      </div>
+    </div>
+    <div class="floatcard rise" id="agenda" style="animation-delay:.5s">
+      <h3 data-i18n="cardTitle">Agende em 30 segundos</h3>
+      <p class="small" data-i18n="cardSub">Sem cadastro. Confirmamos por WhatsApp.</p>
+      <div class="fld"><label data-i18n="lblSvc">Tratamento</label><select id="fSvc"></select></div>
+      <div class="fld"><label data-i18n="lblDate">Dia</label><input type="date" id="fDate"></div>
+      <label style="display:block;font-size:var(--s--1);color:var(--muted);margin-bottom:6px;font-weight:500"
+        data-i18n="lblTime">Horário</label>
+      <div class="slots" id="slots"></div>
+      <div class="fld"><label data-i18n="lblName">Seu nome</label><input id="fName" placeholder="Maria"></div>
+      <div class="fld"><label data-i18n="lblPhone">WhatsApp</label><input id="fPhone" placeholder="(27) 9…"></div>
+      <button class="bookbtn" id="book" disabled data-i18n="btnBook">Confirmar horário</button>
+    </div>
+  </div>
+</header>
+
+<section id="servicos"><div class="wrap">
+  <div class="sechead"><span class="eyebrow" data-i18n="secSvcTag">O que fazemos</span>
+    <h2 data-i18n="secSvc">Poucos procedimentos, <em>feitos muito bem</em>.</h2></div>
+  <div class="svcs" id="svcs"></div>
+</div></section>
+
+<section class="team" id="equipe"><div class="wrap">
+  <div class="sechead"><span class="eyebrow" data-i18n="secTeamTag">Quem atende</span>
+    <h2 data-i18n="secTeam">Você é atendida <em>sempre pela mesma pessoa</em>.</h2></div>
+  <div class="tgrid" id="team"></div>
+</div></section>
+
+<section id="duvidas"><div class="wrap faq">
+  <div class="sechead"><span class="eyebrow" data-i18n="secFaqTag">Dúvidas comuns</span>
+    <h2 data-i18n="secFaq">O que perguntam <em>antes de marcar</em>.</h2></div>
+  <div id="faq"></div>
+</div></section>
+
+<footer><div class="wrap">
+  <div class="fg">
+    <div><a href="#" class="logo">
+      <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 2C12 8 8 12 2 12c6 0 10 4 10 10 0-6 4-10 10-10-6 0-10-4-10-10Z" fill="#7FA79C"/></svg>
+      Clínica Aurora</a>
+      <p style="margin-top:12px;max-width:34ch" data-i18n="footAbout">Estética avançada e odontologia. Atendimento com hora marcada.</p></div>
+    <div><h4 data-i18n="footWhere">Onde</h4><ul><li>Praia do Canto</li><li>Vitória — ES</li></ul></div>
+    <div><h4 data-i18n="footWhen">Horário</h4><ul>
+      <li data-i18n="footD1">Seg a Sex · 9h às 19h</li><li data-i18n="footD2">Sáb · 9h às 13h</li></ul></div>
+  </div>
+  <div class="fbot"><span data-i18n="footNote">Clínica fictícia · demonstração de projeto</span>
+    <span>Design &amp; código — João Marcos Saccani</span></div>
+</div></footer>
+
+<div class="toast" id="toast"></div>
+
+<script>
+/* ============================================================
+   CONFIGURAÇÃO — personalize aqui
+   ============================================================ */
+const CONFIG={
+  brand:"Clínica Aurora",
+  whats:"5527995221414",
+  rate:0.19,
+  services:[
+    {id:"harm",hue:168,from:1200,pt:"Harmonização facial",en:"Facial harmonization",
+     dpt:"Preenchimento e botox planejados no rosto todo, não ponto a ponto. Avaliação com fotografia padronizada.",
+     den:"Filler and botox planned across the whole face, not point by point. Assessment with standardized photography."},
+    {id:"skin",hue:196,from:390,pt:"Limpeza de pele profunda",en:"Deep skin cleansing",
+     dpt:"Extração, alta frequência e máscara calmante. Uma hora e meia, sem pressa.",
+     den:"Extraction, high frequency and a calming mask. Ninety minutes, unhurried."},
+    {id:"laser",hue:150,from:280,pt:"Depilação a laser",en:"Laser hair removal",
+     dpt:"Laser de diodo com ponteira refrigerada. Protocolo fechado de sessões, sem pacote empurrado.",
+     den:"Diode laser with a cooled tip. Fixed session protocol, no upsell packages."},
+    {id:"dent",hue:184,from:850,pt:"Clareamento dental",en:"Teeth whitening",
+     dpt:"Sessão em consultório com moldeira de acompanhamento. Feito por dentista, não por esteticista.",
+     den:"In-office session with a follow-up tray. Performed by a dentist, not an aesthetician."},
+    {id:"impl",hue:206,from:2400,pt:"Implante unitário",en:"Single implant",
+     dpt:"Planejamento digital, cirurgia guiada e coroa em cerâmica. Parcelamos em até 12 vezes.",
+     den:"Digital planning, guided surgery and a ceramic crown. Payment plans available."},
+    {id:"bio",hue:160,from:1600,pt:"Bioestimulador de colágeno",en:"Collagen biostimulator",
+     dpt:"Para quem quer firmeza sem volume. Resultado aparece entre a sexta e a oitava semana.",
+     den:"For firmness without added volume. Results appear between weeks six and eight."}
+  ],
+  team:[
+    {hue:168,pt:"Dra. Renata Bicalho",en:"Dr. Renata Bicalho",rpt:"Dentista · CRO-ES 0000",ren:"Dentist · CRO-ES 0000",
+     spt:"Implantodontia e clareamento",sen:"Implantology and whitening"},
+    {hue:196,pt:"Dra. Helena Prado",en:"Dr. Helena Prado",rpt:"Biomédica · CRBM 0000",ren:"Biomedic · CRBM 0000",
+     spt:"Harmonização e bioestimuladores",sen:"Harmonization and biostimulators"},
+    {hue:150,pt:"Camila Ferraz",en:"Camila Ferraz",rpt:"Esteticista",ren:"Aesthetician",
+     spt:"Pele, laser e protocolos faciais",sen:"Skin, laser and facial protocols"}
+  ],
+  slots:["09:00","10:00","11:00","14:00","15:00","16:00","17:00","18:00"],
+  busy:["11:00","15:00"]
+};
+
+const I18N={
+ pt:{strip:"Projeto demonstrativo · clínica fictícia criada para portfólio",
+  navSvc:"Tratamentos",navTeam:"Equipe",navFaq:"Dúvidas",ctaNav:"Agendar",
+  heroTag:"Estética avançada · Odontologia",
+  h1:"Cuidado que respeita <em>o seu tempo</em> e o seu rosto.",
+  heroSub:"Avaliação sem custo antes de qualquer procedimento. Se não for indicado para você, dizemos isso — e não cobramos a consulta.",
+  ctaHero:"Escolher horário",ctaSvc:"Ver tratamentos",
+  t1:"anos de clínica",t2:"no Google",t3:"custo na avaliação",
+  cardTitle:"Agende em 30 segundos",cardSub:"Sem cadastro. Confirmamos por WhatsApp.",
+  lblSvc:"Tratamento",lblDate:"Dia",lblTime:"Horário",lblName:"Seu nome",lblPhone:"WhatsApp",
+  btnBook:"Confirmar horário",
+  secSvcTag:"O que fazemos",secSvc:"Poucos procedimentos, <em>feitos muito bem</em>.",
+  secTeamTag:"Quem atende",secTeam:"Você é atendida <em>sempre pela mesma pessoa</em>.",
+  secFaqTag:"Dúvidas comuns",secFaq:"O que perguntam <em>antes de marcar</em>.",
+  from:"a partir de",
+  footAbout:"Estética avançada e odontologia. Atendimento com hora marcada.",
+  footWhere:"Onde",footWhen:"Horário",footD1:"Seg a Sex · 9h às 19h",footD2:"Sáb · 9h às 13h",
+  footNote:"Clínica fictícia · demonstração de projeto",
+  toast:"Horário reservado — abrindo o WhatsApp…",
+  faq:[["A avaliação é mesmo gratuita?","Sim, e sem pegadinha. Você sai da avaliação com um plano escrito e o preço fechado. Se decidir não fazer, não paga nada e não insistimos."],
+       ["Quanto tempo dura o resultado?","Depende do procedimento e do seu metabolismo. Botox costuma durar de quatro a seis meses; bioestimulador, de doze a dezoito. Falamos isso na avaliação, com o seu caso na frente."],
+       ["Vocês parcelam?","Parcelamos em até doze vezes no cartão. Para implante e harmonização também trabalhamos com entrada mais saldo na entrega."],
+       ["Posso remarcar?","Pode, até vinte e quatro horas antes, pelo mesmo WhatsApp da confirmação. Sem multa."]],
+  waBook:(s,d,h,n,p)=>`Olá! Quero agendar na Clínica Aurora:\n\nTratamento: ${s}\nDia: ${d} às ${h}\nNome: ${n}\nWhatsApp: ${p}`},
+ en:{strip:"Demo project · fictional clinic built for portfolio",
+  navSvc:"Treatments",navTeam:"Team",navFaq:"Questions",ctaNav:"Book",
+  heroTag:"Advanced aesthetics · Dentistry",
+  h1:"Care that respects <em>your time</em> and your face.",
+  heroSub:"Free assessment before any procedure. If it is not right for you, we say so — and we do not charge for the consultation.",
+  ctaHero:"Pick a time",ctaSvc:"See treatments",
+  t1:"years open",t2:"on Google",t3:"cost to assess",
+  cardTitle:"Book in 30 seconds",cardSub:"No account needed. We confirm on WhatsApp.",
+  lblSvc:"Treatment",lblDate:"Day",lblTime:"Time",lblName:"Your name",lblPhone:"WhatsApp",
+  btnBook:"Confirm booking",
+  secSvcTag:"What we do",secSvc:"Few procedures, <em>done extremely well</em>.",
+  secTeamTag:"Who treats you",secTeam:"You are always seen by <em>the same person</em>.",
+  secFaqTag:"Common questions",secFaq:"What people ask <em>before booking</em>.",
+  from:"from",
+  footAbout:"Advanced aesthetics and dentistry. By appointment only.",
+  footWhere:"Where",footWhen:"Hours",footD1:"Mon–Fri · 9am to 7pm",footD2:"Sat · 9am to 1pm",
+  footNote:"Fictional clinic · project demonstration",
+  toast:"Slot held — opening WhatsApp…",
+  faq:[["Is the assessment really free?","Yes, with no catch. You leave with a written plan and a fixed price. If you decide not to go ahead, you pay nothing and we do not chase you."],
+       ["How long do results last?","It depends on the procedure and your metabolism. Botox typically lasts four to six months; biostimulators, twelve to eighteen. We tell you this at the assessment, with your case in front of us."],
+       ["Do you offer payment plans?","Up to twelve instalments on card. For implants and harmonization we also take a deposit plus the balance on delivery."],
+       ["Can I reschedule?","Yes, up to twenty-four hours before, on the same WhatsApp thread. No fee."]],
+  waBook:(s,d,h,n,p)=>`Hi! I'd like to book at Clínica Aurora:\n\nTreatment: ${s}\nDay: ${d} at ${h}\nName: ${n}\nWhatsApp: ${p}`}
+};
+let LANG=new URLSearchParams(location.search).get("lang")||localStorage.getItem("lang")
+        ||(navigator.language.startsWith("pt")?"pt":"en");
+let SLOT=null;
+
+/* ---------- aurora (canvas) ---------- */
+const au=document.getElementById("aurora"),ax=au.getContext("2d");
+let AW,AH,at=0;
+const dark=()=>{const a=document.documentElement.dataset.theme;
+  return a==="dark"||(!a&&matchMedia("(prefers-color-scheme:dark)").matches);};
+function sizeAu(){AW=au.width=Math.round(innerWidth/3);AH=au.height=Math.round(au.offsetHeight/3);}
+function drawAurora(){
+  const d=dark();
+  ax.clearRect(0,0,AW,AH);
+  ax.fillStyle=d?"#091416":"#FCFDFD";ax.fillRect(0,0,AW,AH);
+  const blobs=[[168,.30,.34,.46],[196,.68,.28,.40],[150,.52,.72,.52],[186,.16,.76,.36]];
+  ax.globalCompositeOperation="lighter";
+  blobs.forEach((b,i)=>{
+    const [hue,bx,by,r]=b;
+    const x=AW*(bx+Math.sin(at*.5+i*1.7)*.11),
+          y=AH*(by+Math.cos(at*.42+i*2.1)*.13),
+          rad=AW*r*(.55+Math.sin(at*.6+i)*.09);
+    const g=ax.createRadialGradient(x,y,0,x,y,rad);
+    g.addColorStop(0,`hsla(${hue},${d?52:56}%,${d?28:74}%,${d?.55:.62})`);
+    g.addColorStop(1,`hsla(${hue},60%,${d?20:82}%,0)`);
+    ax.fillStyle=g;ax.beginPath();ax.arc(x,y,rad,0,6.3);ax.fill();
+  });
+  ax.globalCompositeOperation="source-over";
+  at+=.0035;requestAnimationFrame(drawAurora);
+}
+
+/* ---------- textura de serviço / retrato ---------- */
+function grad(cv,hue,seed,portrait){
+  const c=cv.getContext("2d"),dpr=devicePixelRatio;
+  const w=cv.width=cv.offsetWidth*dpr,h=cv.height=cv.offsetHeight*dpr,d=dark();
+  let r=seed*7919;const rnd=()=>((r=(r*9301+49297)%233280)/233280);
+  c.clearRect(0,0,w,h);
+  const bg=c.createLinearGradient(0,0,w,h);
+  bg.addColorStop(0,`hsl(${hue},${d?28:44}%,${d?14:95}%)`);
+  bg.addColorStop(1,`hsl(${hue+22},${d?22:38}%,${d?10:88}%)`);
+  c.fillStyle=bg;c.fillRect(0,0,w,h);
+  for(let i=0;i<(portrait?5:4);i++){
+    const g=c.createRadialGradient(w*rnd(),h*rnd(),0,w*.5,h*.5,Math.max(w,h)*(.35+rnd()*.5));
+    g.addColorStop(0,`hsla(${hue+rnd()*44-16},${d?46:58}%,${d?32:80}%,${d?.42:.55})`);
+    g.addColorStop(1,"transparent");c.fillStyle=g;c.fillRect(0,0,w,h);
+  }
+  if(portrait){                                   // silhueta abstrata
+    c.fillStyle=`hsla(${hue},${d?34:40}%,${d?22:72}%,.55)`;
+    c.beginPath();c.ellipse(w/2,h*.42,w*.17,h*.21,0,0,6.3);c.fill();
+    c.beginPath();c.moveTo(w*.5-w*.30,h);c.quadraticCurveTo(w*.5,h*.52,w*.5+w*.30,h);c.closePath();c.fill();
+  }
+}
+
+/* ---------- render ---------- */
+const money=v=>LANG==="pt"?"R$ "+v.toLocaleString("pt-BR"):"$ "+Math.round(v*CONFIG.rate);
+const io=new IntersectionObserver(es=>es.forEach(e=>{
+  if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target);}}),{threshold:.15});
+const ICON=`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"
+  stroke-linecap="round"><path d="M12 3v18M3 12h18"/></svg>`;
+
+function renderSvcs(){
+  const el=document.getElementById("svcs");el.innerHTML="";
+  CONFIG.services.forEach((s,i)=>{
+    const d=document.createElement("article");d.className="svc";
+    d.style.transitionDelay=(i%3)*80+"ms";
+    d.innerHTML=`<canvas></canvas><div class="ic">${ICON}</div>
+      <h3>${s[LANG]}</h3><p>${LANG==="pt"?s.dpt:s.den}</p>
+      <span class="from">${I18N[LANG].from} <b>${money(s.from)}</b></span>`;
+    el.appendChild(d);grad(d.querySelector("canvas"),s.hue,i+3);io.observe(d);
+  });
+}
+function renderTeam(){
+  const el=document.getElementById("team");el.innerHTML="";
+  CONFIG.team.forEach((p,i)=>{
+    const d=document.createElement("div");d.className="person";
+    d.innerHTML=`<div class="face"><canvas></canvas></div><h3>${p[LANG]}</h3>
+      <small>${LANG==="pt"?p.spt:p.sen}</small>
+      <span class="reg">${LANG==="pt"?p.rpt:p.ren}</span>`;
+    el.appendChild(d);grad(d.querySelector("canvas"),p.hue,i+11,true);
+    const f=d.querySelector(".face");
+    d.addEventListener("pointermove",e=>{const r=f.getBoundingClientRect();
+      f.style.transform=`rotateY(${((e.clientX-r.left)/r.width-.5)*12}deg) rotateX(${-((e.clientY-r.top)/r.height-.5)*12}deg) scale(1.02)`;});
+    d.addEventListener("pointerleave",()=>f.style.transform="");
+  });
+}
+function renderFaq(){
+  document.getElementById("faq").innerHTML=I18N[LANG].faq.map(([q,a])=>
+    `<details><summary>${q}<i></i></summary><p>${a}</p></details>`).join("");
+}
+function renderSlots(){
+  document.getElementById("slots").innerHTML=CONFIG.slots.map(s=>{
+    const busy=CONFIG.busy.includes(s);
+    return `<button class="slot" data-s="${s}" ${busy?"disabled":""}
+      aria-pressed="${SLOT===s}">${s}</button>`;}).join("");
+}
+function renderSvcOptions(){
+  document.getElementById("fSvc").innerHTML=
+    CONFIG.services.map(s=>`<option value="${s.id}">${s[LANG]}</option>`).join("");
+}
+function checkBook(){
+  document.getElementById("book").disabled=
+    !(SLOT&&document.getElementById("fName").value.trim()&&document.getElementById("fPhone").value.trim());
+}
+document.addEventListener("click",e=>{
+  const s=e.target.closest(".slot");
+  if(s&&!s.disabled){SLOT=s.dataset.s;renderSlots();checkBook();}
+});
+document.addEventListener("input",checkBook);
+document.getElementById("book").onclick=()=>{
+  const g=id=>document.getElementById(id).value;
+  const svc=CONFIG.services.find(x=>x.id===g("fSvc"))[LANG];
+  const t=document.getElementById("toast");
+  t.textContent=I18N[LANG].toast;t.classList.add("on");
+  setTimeout(()=>t.classList.remove("on"),3400);
+  setTimeout(()=>open(`https://wa.me/${CONFIG.whats}?text=`+
+    encodeURIComponent(I18N[LANG].waBook(svc,g("fDate"),SLOT,g("fName"),g("fPhone"))),"_blank"),650);
+};
+
+/* ---------- idioma ---------- */
+function applyLang(){
+  const d=I18N[LANG];
+  document.documentElement.lang=LANG==="pt"?"pt-BR":"en-US";
+  document.querySelectorAll("[data-i18n]").forEach(el=>{
+    const v=d[el.dataset.i18n];if(typeof v==="string")el.innerHTML=v;});
+  document.getElementById("pt").setAttribute("aria-pressed",LANG==="pt");
+  document.getElementById("en").setAttribute("aria-pressed",LANG==="en");
+  localStorage.setItem("lang",LANG);
+  renderSvcs();renderTeam();renderFaq();renderSlots();renderSvcOptions();
+}
+document.getElementById("pt").onclick=()=>{LANG="pt";applyLang();};
+document.getElementById("en").onclick=()=>{LANG="en";applyLang();};
+
+/* ---------- tilt do cartão ---------- */
+const fc=document.querySelector(".floatcard");
+addEventListener("pointermove",e=>{
+  if(innerWidth<960)return;
+  const r=fc.getBoundingClientRect();
+  if(e.clientY>r.bottom+220||e.clientY<r.top-220)return;
+  fc.style.transform=`rotateY(${((e.clientX-r.left-r.width/2)/innerWidth)*9}deg) rotateX(${-((e.clientY-r.top-r.height/2)/innerHeight)*7}deg)`;
+});
+
+/* ---------- boot ---------- */
+addEventListener("scroll",()=>document.getElementById("nav").classList.toggle("stuck",scrollY>30),{passive:true});
+addEventListener("resize",()=>{sizeAu();renderSvcs();renderTeam();});
+document.getElementById("fDate").valueAsDate=new Date(Date.now()+864e5);
+sizeAu();applyLang();
+if(!matchMedia("(prefers-reduced-motion:reduce)").matches) drawAurora(); else drawAurora();
+</script>
+</body>
+</html>
